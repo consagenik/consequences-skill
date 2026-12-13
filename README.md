@@ -6,7 +6,11 @@
 
 Навик для Claude, який перевіряє рішення так само, як сторінка «Наслідки рішень»: що буде через 1, 10 і 50 років і як рішення узгоджується з 17 тезами книги «Архітектор реальності». Його зроблено для тарифу Free, де сама сторінка не може звертатися до Claude.
 
+<img src="screens/hero-uk-desktop.png" width="560" alt="Перший екран сторінки на комп'ютері"> <img src="screens/hero-uk-phone.png" width="180" alt="Перший екран сторінки на телефоні">
+
 Навик працює в звичайному чаті Claude. Три перевірки (Математик, Еколог, Соціолог), потім Критик, потім підсумок за 17 тезами. У чаті ви отримуєте короткий звіт і файл з одним рядком тексту. Скопіюйте рядок із файлу й вставте його на сторінці через «Вставити звіт», і там відкриється повний звіт з усіма вкладками. Рішення збережеться в «Мої рішення» у вашому браузері.
+
+<img src="screens/report-uk-desktop.png" width="740" alt="Приклад звіту: вердикт і 17 тез">
 
 Сторінка: https://claude.ai/artifact/9uu7XLJaGqmGnNphbW3bJ4
 
@@ -29,7 +33,11 @@
 
 A Claude skill that checks a decision the same way as the page «Наслідки рішень» (Decision consequences): what happens in 1, 10 and 50 years, and how the decision fits the 17 theses of the book «Архітектор реальності». It is meant for the Free plan, where the page itself cannot call Claude.
 
+<img src="screens/hero-en-desktop.png" width="560" alt="The page's first screen on a desktop"> <img src="screens/hero-en-phone.png" width="180" alt="The page's first screen on a phone">
+
 The skill runs in an ordinary Claude chat: three reviewers (math, ecology, people), then a critic, then a summary against the 17 theses. In the chat you get a short report and a file with one line of text. Copy the line from the file, paste it into the page with «Вставити звіт» (Paste a report), and the full report opens there with all its tabs. The decision is kept in «Мої рішення» (My decisions) in your browser.
+
+<img src="screens/report-en-desktop.png" width="740" alt="An example report: the verdict and the 17 theses">
 
 The page: https://claude.ai/artifact/9uu7XLJaGqmGnNphbW3bJ4
 
