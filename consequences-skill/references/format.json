@@ -1,0 +1,53 @@
+{
+  "generated_from": "artifact/index.html",
+  "theses_count": 17,
+  "statuses": [
+    "ok",
+    "risk",
+    "viol",
+    "na"
+  ],
+  "verdicts": [
+    "ok",
+    "risk",
+    "block"
+  ],
+  "default_verdict": "risk",
+  "contours": [
+    "math",
+    "eco",
+    "soc"
+  ],
+  "topics": [
+    "home",
+    "energy",
+    "community",
+    "business",
+    "food",
+    "environment",
+    "transport",
+    "education",
+    "water",
+    "work",
+    "health",
+    "tech"
+  ],
+  "caps": {
+    "decision": 20000,
+    "text": 600,
+    "recommendation": 900,
+    "thesis_text": 400,
+    "model": 80,
+    "title": 120,
+    "topics": 3,
+    "alternatives": 3,
+    "questions": 3
+  },
+  "key_length": 16,
+  "line_plain": "NASLIDKY1 ",
+  "line_packed": "NASLIDKYZ ",
+  "form": "https://docs.google.com/forms/d/e/1FAIpQLScOCONwV22l-pf7l5Vd-8D05k6IbP5DVzJmMw6FWKMXkhMm_Q/viewform?usp=pp_url&entry.2118995074=",
+  "form_payload_field": "&entry.535796874=",
+  "copy_max": 30000,
+  "link_max": 7500
+}
