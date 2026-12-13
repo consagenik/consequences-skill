@@ -6,7 +6,7 @@
 
 Навик для Claude, який перевіряє рішення так само, як сторінка «Наслідки рішень»: що буде через 1, 10 і 50 років і як рішення узгоджується з 17 тезами книги «Архітектор реальності». Його зроблено для тарифу Free, де сама сторінка не може звертатися до Claude.
 
-Навик працює в звичайному чаті Claude. Три перевірки (Математик, Еколог, Соціолог), потім Критик, потім підсумок за 17 тезами. У чаті ви отримуєте короткий звіт і рядок `NASLIDKYZ …`. Вставте цей рядок на сторінці через «Вставити звіт», і там відкриється повний звіт з усіма вкладками. Рішення збережеться в «Мої рішення» у вашому браузері.
+Навик працює в звичайному чаті Claude. Три перевірки (Математик, Еколог, Соціолог), потім Критик, потім підсумок за 17 тезами. У чаті ви отримуєте короткий звіт і файл з одним рядком тексту. Скопіюйте рядок із файлу й вставте його на сторінці через «Вставити звіт», і там відкриється повний звіт з усіма вкладками. Рішення збережеться в «Мої рішення» у вашому браузері.
 
 Сторінка: https://claude.ai/artifact/9uu7XLJaGqmGnNphbW3bJ4
 
@@ -19,7 +19,7 @@
 
 ### Що й куди надсилається
 
-Звіт залишається в чаті. Навик нікуди нічого не надсилає. Якщо ви самі попросите поділитися рішенням, навик дасть посилання на Google Form з уже заповненим звітом і ключем. Форма надсилається, лише коли ви поставите там галочку згоди й натиснете «Надіслати». Ні імені, ні пошти навик не питає й не збирає.
+Звіт залишається в чаті. Навик нікуди нічого не надсилає. Якщо ви самі попросите поділитися рішенням, навик дасть посилання на Google Form з уже заповненим звітом і ключем. Якщо звіт задовгий для посилання, навик дасть файл, звідки його треба скопіювати у форму. Форма надсилається, лише коли ви поставите там галочку згоди й натиснете «Надіслати». Ні імені, ні пошти навик не питає й не збирає.
 
 ### Для розробників
 
@@ -29,7 +29,7 @@
 
 A Claude skill that checks a decision the same way as the page «Наслідки рішень» (Decision consequences): what happens in 1, 10 and 50 years, and how the decision fits the 17 theses of the book «Архітектор реальності». It is meant for the Free plan, where the page itself cannot call Claude.
 
-The skill runs in an ordinary Claude chat: three reviewers (math, ecology, people), then a critic, then a summary against the 17 theses. In the chat you get a short report and a line that starts with `NASLIDKYZ`. Paste that line into the page with «Вставити звіт» (Paste a report) and the full report opens there with all its tabs. The decision is kept in «Мої рішення» (My decisions) in your browser.
+The skill runs in an ordinary Claude chat: three reviewers (math, ecology, people), then a critic, then a summary against the 17 theses. In the chat you get a short report and a file with one line of text. Copy the line from the file, paste it into the page with «Вставити звіт» (Paste a report), and the full report opens there with all its tabs. The decision is kept in «Мої рішення» (My decisions) in your browser.
 
 The page: https://claude.ai/artifact/9uu7XLJaGqmGnNphbW3bJ4
 
@@ -42,7 +42,7 @@ The page: https://claude.ai/artifact/9uu7XLJaGqmGnNphbW3bJ4
 
 ### What is sent where
 
-The report stays in the chat, and the skill sends nothing anywhere. If you ask to share a decision, the skill gives you a link to a Google Form with the report and its key filled in. The form is sent only when you tick the consent box there and press Submit. The skill never asks for your name or email and collects neither.
+The report stays in the chat, and the skill sends nothing anywhere. If you ask to share a decision, the skill gives you a link to a Google Form with the report and its key filled in. When the report is too long for a link, you get a file to copy it from into the form instead. The form is sent only when you tick the consent box there and press Submit. The skill never asks for your name or email and collects neither.
 
 ### For developers
 

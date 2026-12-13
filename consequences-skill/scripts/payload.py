@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a finished check into the lines the «Наслідки рішень» page imports and shares.
 
-Usage: python3 payload.py REPORT.json [--lang uk|en|ru|fr|de] [--key KEY] [--txt OUT.txt]
+Usage: python3 payload.py REPORT.json [--lang uk|en|ru|fr|de] [--key KEY] [--txt OUT.txt] [--share-txt SHARE.txt]
 
 REPORT.json is the report Claude wrote: decision, contours {math, eco, soc}, critic, and the summary
 fields title, topics, overall, headline, recommendation, theses [{n, s, why, fix}] (17 of them).
@@ -14,6 +14,8 @@ Prints, one per line:
   NASLIDKY1 {json}        the plain line, for the copy path when the link is too long
   LINK <url> | LINK none  the prefilled share form, or none when it would pass the length limit
   FORM <url>              the form with only the key filled, for the copy path: the reader pastes NASLIDKY1 into it
+--txt writes the NASLIDKYZ line to OUT.txt. --share-txt writes the NASLIDKY1 line to SHARE.txt, only when the
+report is too long for the link (LINK none), for the reader to copy into the form.
 Exits with 2 and a list of problems when the report cannot be imported.
 """
 import base64, json, re, secrets, string, sys, zlib
@@ -145,7 +147,7 @@ def main(argv):
     args, opt = [], {}
     it = iter(argv)
     for a in it:
-        if a in ("--lang", "--key", "--txt"):
+        if a in ("--lang", "--key", "--txt", "--share-txt"):
             opt[a[2:]] = next(it, "")
         else:
             args.append(a)
@@ -168,10 +170,13 @@ def main(argv):
     z = packed(k, lang, r)
     if opt.get("txt"):
         Path(opt["txt"]).write_text(z + "\n", "utf-8")
+    url, one = link(k, z), plain(k, lang, r)
+    if opt.get("share-txt") and not url:
+        Path(opt["share-txt"]).write_text(one + "\n", "utf-8")
     print("KEY " + k)
     print(z)
-    print(plain(k, lang, r))
-    print("LINK " + (link(k, z) or "none"))
+    print(one)
+    print("LINK " + (url or "none"))
     print("FORM " + F["form"] + k)
     return 0
 
