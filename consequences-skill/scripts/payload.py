@@ -4,7 +4,8 @@
 Usage: python3 payload.py REPORT.json [--lang uk|en|ru|fr|de] [--key KEY] [--txt OUT.txt] [--share-txt SHARE.txt]
 
 REPORT.json is the report Claude wrote: decision, contours {math, eco, soc}, critic, and the summary
-fields title, topics, overall, headline, recommendation, theses [{n, s, why, fix}] (17 of them).
+fields title, topics, overall, headline, recommendation, theses [{n, s, why, fix}] (17 of them), and after a discussion
+parts, the decision sections {su, steps, total, people, resources, check, open}.
 The rules and limits come from references/format.json, which build.mjs reads out of the page itself.
 
 Prints, one per line:
@@ -66,6 +67,38 @@ def clean_critic(c):
             "questions": [text(q) for q in qs[: CAP["questions"]]]}
 
 
+# the page's cleanParts() limits
+PARTS_CAP = {"su": 3000, "title": 200, "time": 80, "text": 1500, "steps": 20, "total": 120,
+             "name": 200, "where": 200, "what": 800, "people": 30, "item": 600, "items": 20}
+
+
+def clean_parts(p):
+    """the page's cleanParts(): strings trimmed and cut, empty items dropped, agreed only when it is true;
+    None when no section has content"""
+    if not isinstance(p, dict):
+        return None
+    C = PARTS_CAP
+
+    def s(v, n):
+        return v.strip()[:n].strip() if isinstance(v, str) else ""
+
+    def objs(a):
+        return [x for x in a if isinstance(x, dict)] if isinstance(a, list) else []
+
+    def items(a):
+        return [y for y in (s(x, C["item"]) for x in a) if y][: C["items"]] if isinstance(a, list) else []
+
+    steps = [{"title": s(x.get("title"), C["title"]), "time": s(x.get("time"), C["time"]), "text": s(x.get("text"), C["text"])} for x in objs(p.get("steps"))]
+    people = [{"name": s(x.get("name"), C["name"]), "where": s(x.get("where"), C["where"]), "what": s(x.get("what"), C["what"]), "agreed": x.get("agreed") is True}
+              for x in objs(p.get("people"))]
+    o = {"su": s(p.get("su"), C["su"]),
+         "steps": [x for x in steps if x["title"] or x["text"]][: C["steps"]],
+         "total": s(p.get("total"), C["total"]),
+         "people": [x for x in people if x["name"] or x["what"]][: C["people"]],
+         "resources": items(p.get("resources")), "check": items(p.get("check")), "open": items(p.get("open"))}
+    return o if o["su"] or any(o[k] for k in ("steps", "people", "resources", "check", "open")) else None
+
+
 def theses_of(src, problems):
     """[{n,s,why,fix}] as the summary step returns them, or 17 rows [s, why, fix]; every status must be known"""
     rows = {}
@@ -106,6 +139,9 @@ def build_r(rep):
         r["title"] = title
     if topics:
         r["topics"] = topics
+    parts = clean_parts(rep.get("parts"))
+    if parts:
+        r["parts"] = parts
     return r, []
 
 

@@ -18,7 +18,7 @@ These are the page's own instructions, word for word. Each step is one prompt bu
 РІШЕННЯ:
 <<<
 <the decision text>
->>><clarifications block, only when the author added any>
+>>><clarifications block, only when the author added any><discussion block, only when the chat has messages>
 ````
 
 Clarifications block, when the author answered questions or commented on a thesis:
@@ -27,6 +27,15 @@ Clarifications block, when the author answered questions or commented on a thesi
 УТОЧНЕННЯ АВТОРА:
 - <author's clarification>
 - Щодо тези <n> («<thesis name in Ukrainian>»): <author's comment>
+````
+
+Discussion block, when the report's chat has messages (both roles, the newest kept up to 40,000 characters):
+
+````text
+ОБГОВОРЕННЯ (автор і Claude):
+АВТОР: <author's message>
+CLAUDE: <Claude's answer>
+Вважай частиною рішення лише те, що автор запропонував, прийняв або попросив.
 ````
 
 ## Steps 1 to 3: contours (math, eco, soc)
@@ -98,3 +107,11 @@ Contour format:
 
 Labels (for reading the codes, never written into the JSON):
 verdicts `ok` У межах, `risk` Потребує умов, `block` Виходить за межі; statuses `ok` Узгоджено, `risk` Ризик, `viol` Порушення, `na` Не стосується.
+
+## Decision sections (after a discussion)
+
+Only when the reader has discussed the decision. The prompt is `BASE + this text + format + DECISION BLOCK`, with no results block.
+
+````text
+Опиши рішення автора в його нинішньому вигляді за розділами, щоб було видно, на чому зараз зупинилося обговорення. Візьми початкове рішення і все, що автор запропонував, уточнив, змінив, прийняв або попросив скласти. План чи перелік, який Claude склав на прохання автора, переноси повністю, якщо автор його не відхилив; варіант, який Claude лише запропонував, бери тільки тоді, коли автор його прийняв. Якщо новіше уточнення суперечить попередньому, бери новіше. Пиши голосом автора й мовою рішення, звичайним текстом без розмітки Markdown, без вступів на кшталт «я хочу», «я планую», «я вирішив»: одразу до суті. Не додавай оцінок, ризиків і порад, яких немає в обговоренні. Розділ, для якого немає даних, залиш порожнім. su: суть рішення у 2–4 реченнях: що, де, для кого, в якому масштабі. steps: етапи плану по порядку; title коротко, time строк або тривалість, якщо їх названо, text 1–3 речення. total: загальна тривалість плану, якщо її можна назвати, наприклад «усього близько 5 місяців». people: люди й організації, які беруть або можуть узяти участь; name, where (адреса чи місце, якщо є), what (роль або що від них потрібно), agreed true лише тоді, коли автор написав, що вже домовився. resources: гроші, час, люди, приміщення, обладнання. check: відомості від Claude, які ще треба перевірити (адреси, контакти, ціни, вимоги закону). open: питання, які ще не вирішені, кожне одним реченням зі знаком питання. Формат: {"su":"...","steps":[{"title":"...","time":"...","text":"..."}],"total":"...","people":[{"name":"...","where":"...","what":"...","agreed":false}],"resources":["..."],"check":["..."],"open":["..."]}
+````

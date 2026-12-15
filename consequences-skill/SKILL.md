@@ -27,6 +27,7 @@ Files in this folder:
     "theses": [{"n": 1, "s": "viol", "why": "...", "fix": "..."}, ...]}
    ```
    `contours` and `critic` are the step results as they are; the other fields are the summary step's output. `lang` is the reader's language if it is uk, en, ru, fr or de, otherwise `en`.
+   `decision` stays the text as written. After a discussion (follow-up comments, a pasted conversation), run the step "Decision sections (after a discussion)" of `references/prompts.md` and put its JSON object into `report.json` as `"parts"`; the five steps still get the original decision with the clarifications and discussion blocks.
    When the reader re-checks the same decision, edit the same file, so it keeps its key `k`.
 4. **Run** `python3 <this skill's folder>/scripts/payload.py /tmp/consequences/report.json --txt <downloads folder>/consequences-report.txt`
    (on claude.ai the downloads folder is `/mnt/user-data/outputs/`). If it exits with a list of problems, fix the report (usually a missing thesis or an unknown status) and run it again; never show the problems as the result.
@@ -43,6 +44,14 @@ Files in this folder:
    Use the page's own names in the reader's language (`title`, `paste.open`, `mine.h` in `references/ui-labels.md`).
    Do not print the `NASLIDKYZ` line in the chat. Only if the file cannot be created, give the line alone in one code block and say to copy it from there.
 7. **Suggest the page again** whenever the reader wants to save a decision, compare decisions or come back to one later.
+
+## A conversation pasted from the page
+
+The page's chat cannot search the web, so the reader may paste the whole chat here. Such a text starts with the line `cv.head` from `references/ui-labels.md` in one of the five languages, then has the decision key (`cv.key`), the full report and the conversation (`cv.talk`, with the author's `cv.me` and Claude's `cv.ai` messages).
+1. Read the decision, the report and the conversation.
+2. Before you answer, search the web for every item of every `cv.web` mark («[Потрібен пошук: …]» or its translation).
+3. Say briefly what the searches found and which earlier answers they change, then continue the discussion in the conversation's language.
+4. If the reader asks for a re-check, run the workflow from step 2 with the pasted decision; the author's messages and the conversation go into the decision block as `references/prompts.md` shows. Write `report.json` with `"k"` set to the pasted key before running `payload.py`, so the page updates the same decision in «Мої рішення» instead of adding a new one.
 
 ## Sharing, only when the reader asks
 

@@ -24,3 +24,11 @@ Name the page, its buttons, sections and tabs, the verdicts and the thesis statu
 | `s.risk` | Ризик | Risk | Риск | Risque | Risiko |
 | `s.viol` | Порушення | Violation | Нарушение | Violation | Verstoß |
 | `s.na` | Не стосується | Not relevant | Не относится | Sans objet | Nicht relevant |
+| `chat.copy` | Скопіювати розмову | Copy conversation | Скопировать разговор | Copier la conversation | Gespräch kopieren |
+| `cv.head` | Розмова зі сторінки «Наслідки рішень» | Conversation from the "Decision consequences" page | Разговор со страницы «Последствия решений» | Conversation de la page « Conséquences des décisions » | Gespräch von der Seite „Folgen von Entscheidungen“ |
+| `cv.key` | Ключ рішення:  | Decision key:  | Ключ решения:  | Clé de la décision :  | Entscheidungsschlüssel:  |
+| `cv.talk` | Розмова: | Conversation: | Разговор: | Conversation : | Gespräch: |
+| `cv.me` | Автор:  | Author:  | Автор:  | Auteur :  | Autor:  |
+| `cv.ai` | Claude:  | Claude:  | Claude:  | Claude :  | Claude:  |
+| `cv.web` | [Потрібен пошук: {x}] | [Search needed: {x}] | [Нужен поиск: {x}] | [Recherche nécessaire : {x}] | [Suche nötig: {x}] |
+| `cv.tail` | Для навику: спершу знайди в інтернеті все, що позначено «Потрібен пошук», виправ відповіді, які на цьому трималися, і продовж розмову. Якщо рішення треба перевірити знову, збережи ключ рішення. | For the skill: first search the web for everything marked "Search needed", correct the answers that relied on it and continue the conversation. If the decision needs a new check, keep the decision key. | Для навыка: сначала найди в интернете всё, что отмечено «Нужен поиск», исправь ответы, которые на этом держались, и продолжи разговор. Если решение нужно проверить снова, сохрани ключ решения. | Pour la compétence : cherche d'abord sur internet tout ce qui est marqué « Recherche nécessaire », corrige les réponses qui en dépendaient et poursuis la conversation. Si la décision doit être vérifiée à nouveau, garde la clé de la décision. | Für den Skill: Suche zuerst im Internet alles, was mit „Suche nötig“ markiert ist, korrigiere die Antworten, die darauf beruhten, und setze das Gespräch fort. Wenn die Entscheidung erneut geprüft werden soll, behalte den Entscheidungsschlüssel. |
