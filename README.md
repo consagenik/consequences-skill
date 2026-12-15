@@ -2,7 +2,7 @@
 
 English · [Українська](README.uk.md)
 
-A Claude skill that checks a decision the same way as the Decision consequences page: what happens in 1, 10 and 50 years, and how the decision fits the 17 theses of the book [Architect of Reality](https://anthosphere.com). It is meant for the Free plan, where the page itself cannot call Claude.
+A Claude skill that checks a decision the same way as the Decision consequences page: what happens in 1, 10 and 50 years, and how the decision fits the 17 theses of the book [Architect of Reality](https://anthosphere.com/book/book_index.php). It is meant for the Free plan, where the page itself cannot call Claude.
 
 <img src="screens/hero-en-desktop.png" width="740" alt="The page's first screen on a desktop">
 
