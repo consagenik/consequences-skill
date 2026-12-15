@@ -4,7 +4,7 @@ English · [Українська](README.uk.md)
 
 A Claude skill that checks a decision the same way as the Decision consequences page: what happens in 1, 10 and 50 years, and how the decision fits the 17 theses of the book [Architect of Reality](https://anthosphere.com). It is meant for the Free plan, where the page itself cannot call Claude.
 
-<img src="screens/hero-en-desktop.png" width="560" alt="The page's first screen on a desktop"> <img src="screens/hero-en-phone.png" width="180" alt="The page's first screen on a phone">
+<img src="screens/hero-en-desktop.png" width="740" alt="The page's first screen on a desktop">
 
 The skill runs in an ordinary Claude chat: three reviewers (math, ecology, people), then a critic, then a summary against the 17 theses. In the chat you get a short report and a file with one line of text. Copy the line from the file, paste it into the page with "Paste a report", and the full report opens there with all its tabs. The decision is kept in "My decisions" in your browser. When the page's chat needs fresh data from the web, press "Copy conversation" there and paste it into a chat with the skill: it runs the searches first and continues the conversation, and a re-check updates the same decision on the page.
 
